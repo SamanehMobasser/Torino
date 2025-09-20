@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "IRANSans";
+  src: url("/fonts/IRANSans Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Vazir-Bold";
+  src: url("/fonts/Vazir-Bold-FD-WOL.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Vazir-Light";
+  src: url("/fonts/Vazir-Light-FD-WOL.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Vazir-Medium";
+  src: url("/fonts/Vazir-Medium-FD-WOL.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-ExtraBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "YekanBakh-Bold";
+  src: url("/fonts/YekanBakh-Bold.woff2") format("woff2");
+  font-weight: 800;
+}
+@font-face {
+  font-family: "YekanBakh-Heavy";
+  src: url("/fonts/YekanBakh-Heavy.woff2") format("woff2");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "YekanBakh-Regular";
+  src: url("/fonts/YekanBakh-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+html {
+  direction: rtl;
+  overflow: visible !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+.rmdp-day.rmdp-today span {
+  color: white !important;
+  border-radius: 20%;
+}
+/* .rmdp-day.rmdp-today.rmdp-range {
+  background: none !important;
+
+} */
+
+/* today وقتی بیرون از رنج هست */
+.rmdp-day.rmdp-today:not(.rmdp-range) span {
+  background: none !important;
+  color: black !important;
+  border-radius: 20% !important;
+}
+
+/* روزهای وسط رنج */
+.rmdp-range {
+  background-color: #d3f9d8 !important;
+  color: black !important;
+  border-radius: 20% !important;
+}
+
+/* today وقتی شروع یا پایان رنج هست */
+.rmdp-range.start span {
+  background-color: #28a745 !important;
+}
+.rmdp-range.end span {
+  background-color: #28a745 !important;
+  color: black !important;
+  border-radius: 50% !important;
+}
+.rmdp-day.rmdp-today span {
+  background: #28a745 !important;
+  border-radius: 50% !important;
+  color: black !important;
+}
+.rmdp-week-day {
+  color: #28a745 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+.rmdp-arrow {
+  border: none !important;
+  border-width: 0 !important;
+  display: inline-block;
+  height: 0;
+  width: 0;
+  margin-top: 5px;
+  padding: 0;
+}
+.rmdp-header-values {
+  color: #28a745 !important;
+}
+.rmdp-calendar {
+  z-index: 999;
+}
